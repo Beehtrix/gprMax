@@ -15,6 +15,7 @@
 # You should have received a copy of the GNU General Public License
 # along with gprMax. If not, see <https://www.gnu.org/licenses/>.
 
+import argparse
 import logging
 
 import humanize
@@ -33,8 +34,16 @@ from gprMax.utilities.utilities import get_terminal_width
 logger = logging.getLogger(__name__)
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
     """Print host, CPU, memory, and available accelerator information."""
+    parser = argparse.ArgumentParser(
+        description=(
+            "Print the host, CPU, memory, and available accelerator "
+            "information for this machine."
+        ),
+    )
+    parser.parse_args(argv)
+
     logging.basicConfig(format="%(message)s", level=logging.INFO)
 
     hostinfo = get_host_info()
@@ -74,6 +83,8 @@ def main():
 
     logger.info("\n%s\n", "=" * max(0, get_terminal_width() - 1))
 
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
